@@ -28,8 +28,8 @@ h1{font-size:34px;font-weight:800}
 .tabs{display:flex;gap:6px}
 .tabs button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
 main{max-width:960px;margin:auto;padding:0 16px 40px}
-.stage{position:sticky;top:0;z-index:2;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9}
-.stage canvas{width:100%;height:100%;display:block;object-fit:contain;touch-action:none}
+.stage{position:sticky;top:0;z-index:2;background:#000;border-radius:14px;overflow:hidden;display:flex;justify-content:center}
+.stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:38vh;touch-action:none}
 .pill{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.65);padding:4px 10px;border-radius:99px;font-size:14px}
 .zb{left:auto;right:10px}
 .msg{color:var(--mute);margin:12px 0 8px}
@@ -139,7 +139,7 @@ const say=t=>$('status').textContent=t;
 const fmt=s=>s.toFixed(2)+'s';
 
 function sizeTo(w,h){view.width=1280;view.height=Math.round(1280*h/w);sto.width=SW;sto.height=Math.round(SW*h/w);
-  const st=$('stage');st.style.aspectRatio=w+'/'+h;st.style.width='min(100%, calc(45svh * '+(w/h).toFixed(4)+'))';st.style.margin='0 auto';ana.height=Math.round(AW*h/w)}
+  ana.height=Math.round(AW*h/w)}
 function src(ctx,w,h){
   const vw=video.videoWidth,vh=video.videoHeight;
   if(!hw&&mode==='live'&&zoom>1){const cw=vw/zoom,ch=vh/zoom;ctx.drawImage(video,(vw-cw)/2,(vh-ch)/2,cw,ch,0,0,w,h)}
@@ -207,6 +207,7 @@ function loop(){
 
 function tick(now,meta){
   if(reviewing)return;
+  if(video.videoWidth&&Math.abs(view.height/view.width-video.videoHeight/video.videoWidth)>.01)sizeTo(video.videoWidth,video.videoHeight);
   const W=view.width,H=view.height;src(vctx,W,H);
   if(zoom===zMin)drawLine(vctx,W,H,line);pts.forEach(p=>state==='line'&&dot(vctx,p));
   if(state==='aim'||state==='armed'){vctx.strokeStyle='rgba(255,255,255,.8)';vctx.lineWidth=2;vctx.beginPath();vctx.moveTo(W/2-30,H/2);vctx.lineTo(W/2+30,H/2);vctx.moveTo(W/2,H/2-30);vctx.lineTo(W/2,H/2+30);vctx.stroke()}
