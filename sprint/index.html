@@ -139,7 +139,7 @@ const say=t=>$('status').textContent=t;
 const fmt=s=>s.toFixed(2)+'s';
 
 function sizeTo(w,h){view.width=1280;view.height=Math.round(1280*h/w);sto.width=SW;sto.height=Math.round(SW*h/w);
-  $('stage').style.aspectRatio=w+'/'+h;ana.height=Math.round(AW*h/w)}
+  const st=$('stage');st.style.aspectRatio=w+'/'+h;st.style.width='min(100%, calc(45svh * '+(w/h).toFixed(4)+'))';st.style.margin='0 auto';ana.height=Math.round(AW*h/w)}
 function src(ctx,w,h){
   const vw=video.videoWidth,vh=video.videoHeight;
   if(!hw&&mode==='live'&&zoom>1){const cw=vw/zoom,ch=vh/zoom;ctx.drawImage(video,(vw-cw)/2,(vh-ch)/2,cw,ch,0,0,w,h)}
@@ -165,7 +165,7 @@ $('tLive').onclick=()=>setMode('live');$('tFile').onclick=()=>setMode('file');
 /* ---------- live ---------- */
 async function startCam(){
   try{
-    const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:60}}});
+    const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:60,min:24}}});
     track=s.getVideoTracks()[0];video.srcObject=s;await video.play();
     const c=track.getCapabilities?track.getCapabilities():{};
     hw=c.zoom?{min:c.zoom.min,max:c.zoom.max}:null;zMin=hw?hw.min:1;const zMax=hw?Math.min(hw.max,10):6;
